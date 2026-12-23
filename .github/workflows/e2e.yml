@@ -26,7 +26,9 @@ jobs:
   # Rename only together with the branch protection setting.
   e2e-pricing:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    # Pinned: the locked Playwright version has no browser build for Ubuntu 26.04,
+    # which `ubuntu-latest` now resolves to. Raise this together with Playwright.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     steps:
@@ -159,7 +161,7 @@ jobs:
     # Auction Mint State, Auction Shipping, Product Page Interactions)
     # remain in the scheduled e2e-full job.
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # pinned, see e2e-pricing
     # Flake-detection runs (repeat_each > 1) disable retries, so allow the
     # job more headroom than the weekly default run.
     timeout-minutes: ${{ (github.event_name == 'workflow_dispatch' && inputs.repeat_each > 1) && 360 || 120 }}
